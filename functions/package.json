@@ -1,0 +1,18 @@
+{
+  "name": "agendazap-functions",
+  "engines": { "node": "20" },
+  "main": "lib/index.js",
+  "scripts": {
+    "build": "tsc",
+    "deploy": "npm run build && firebase deploy --only functions"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.27.3",
+    "firebase-admin": "^12.3.1",
+    "firebase-functions": "^5.0.1",
+    "twilio": "^5.2.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.3"
+  }
+}

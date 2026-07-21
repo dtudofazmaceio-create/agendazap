@@ -1,0 +1,16 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Nenhuma coleção é acessível diretamente pelo client SDK. O único
+    // client SDK usado no browser é o de Auth (lib/firebase/client.ts) —
+    // Firestore é falado exclusivamente pelo Admin SDK, que roda no
+    // servidor Next.js (Server Actions / API routes) e ignora estas
+    // regras por design. Isso é intencional: a fronteira de confiança
+    // do sistema é o servidor, não o banco (ver lib/firebase/admin.ts).
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
